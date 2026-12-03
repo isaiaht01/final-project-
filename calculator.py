@@ -22,8 +22,6 @@ from time import sleep
 
 from gpiozero import LED, Button, Device
 
-# ---------------- Pins ----------------
-# If you changed LED_PINS after the LED test, keep YOUR corrected list here.
 LED_PINS = [18, 17, 16, 13, 12, 6, 5, 4]       # bit 1 (value 1) ... bit 8 (value 128)
 KEY_PINS = [20, 21, 22, 23, 24, 26, 27]        # all 7 keypad wires, order does not matter
 ENTER_PIN = 25
@@ -37,7 +35,6 @@ MAX_VALUE = 255
 KEYS_TO_LEARN = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
 MAP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "keymap.json")
 
-# ---------------- Keypad scanning (works with any wire order) ----------------
 _pins = {}
 
 
@@ -82,7 +79,7 @@ def wait_for_release():
     sleep(0.03)
 
 
-# ---------------- Setup / calibration ----------------
+
 def setup():
     init_key_pins()
     print("=== KEYPAD SETUP ===")
@@ -118,7 +115,7 @@ def setup():
     print(f"\nSaved to {MAP_FILE}. Now run:  python3 calculator.py")
 
 
-# ---------------- LED display ----------------
+
 leds = []
 
 
@@ -143,7 +140,7 @@ def led_self_test():
     show_binary(0)
 
 
-# ---------------- Calculator ----------------
+
 def calculate(a, op, b):
     if op == "*":
         return a + b
@@ -167,7 +164,7 @@ def main():
     leds.extend(LED(p) for p in LED_PINS)
     init_key_pins()
 
-    # Enter button: the callback only sets a flag; the main loop does the work.
+  
     enter_requested = {"flag": False}
     enter_btn = Button(ENTER_PIN, pull_up=not BUTTON_TO_3V3, bounce_time=0.05)
 
@@ -206,12 +203,12 @@ def main():
 
     try:
         while True:
-            # ----- Enter button -----
+           
             if enter_requested["flag"]:
                 enter_requested["flag"] = False
                 do_enter()
 
-            # ----- Keypad -----
+          
             pair = read_pair()
             if pair is None:
                 sleep(0.01)
@@ -223,7 +220,7 @@ def main():
                 print(f"Unmapped pins {pair}, rerun with --setup")
                 continue
 
-            # ----- digits -----
+          
             if key.isdigit():
                 if fresh and not op:
                     first, fresh = "", False
@@ -239,7 +236,7 @@ def main():
                 else:
                     print("Number can't be over 255")
 
-            # ----- operators (* or #) -----
+        
             else:
                 if op and not second and op == key:
                     op = key * 2            # second press of same key
