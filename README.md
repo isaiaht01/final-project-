@@ -3,25 +3,23 @@
 
 This calculator takes input from a keypad and an Enter button. The Raspberry Pi reads the keys, decides which arithmetic operation to perform, and turns on eight LEDs to show the result in binary.
 
-## Build and wiring
+### Keypad and Enter button
 
-Parts: Raspberry Pi 5, keypad, push button, eight LEDs, eight current-limiting resistors, breadboard, and jumper wires.
+Connect the seven keypad wires to BCM GPIO **20, 21, 22, 23, 24, 26, and 27**, one wire per GPIO. The order can vary because `python3 calculator.py --setup` learns which pair of pins corresponds to each key. Run setup again if you move any keypad wire.
 
-The numbers below are **BCM GPIO numbers**. Wire each LED with a resistor in series and connect its cathode to ground.
+Connect the Enter push button between **BCM GPIO 25** and **GND**. The code uses an internal pull-up because `BUTTON_TO_3V3` is set to `False`.
 
-| LED value | BCM GPIO |
-| --- | --- |
-| 1 | 18 |
-| 2 | 17 |
-| 4 | 16 |
-| 8 | 13 |
-| 16 | 12 |
-| 32 | 6 |
-| 64 | 5 |
-| 128 | 4 |
-
-The Enter button uses BCM GPIO 25. Use the order in `KEY_PINS` near the top of `calculator.py` to connect the keypad wires. The setup program learns which wire pair corresponds to each key and saves the mapping to `keymap.json`.
-
+| Connection | BCM GPIO | Physical header pin |
+| --- | --- | --- |
+| Keypad | 20 | 38 |
+| Keypad | 21 | 40 |
+| Keypad | 22 | 15 |
+| Keypad | 23 | 16 |
+| Keypad | 24 | 18 |
+| Keypad | 26 | 37 |
+| Keypad | 27 | 13 |
+| Enter button | 25 | 22 |
+| Enter ground | GND | 39 |
 ## Install and run
 
 On the Raspberry Pi, install the Python GPIO library if needed, then clone the repository and run keypad setup.
