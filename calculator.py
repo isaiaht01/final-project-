@@ -1,20 +1,3 @@
-#!/usr/bin/env python3
-"""
-Binary LED Calculator - Raspberry Pi 5
-
-FIRST RUN (once):   python3 calculator.py --setup
-    Learns which keypad wire pair belongs to each key.
-    Saves the result to keymap.json.
-
-NORMAL RUN:         python3 calculator.py
-
-Keys:
-    0-9          digits
-    *            add            * *   multiply
-    #            subtract       # #   divide (whole numbers)
-    ENTER BUTTON (GPIO 25) = calculate. With nothing to calculate, it clears.
-"""
-
 import json
 import os
 import sys
@@ -47,8 +30,7 @@ def init_key_pins():
 
 
 def read_pair():
-    """Return the (pinA, pinB) pair currently connected by a key press, or None.
-    Only one pin is driven at a time and the rest are inputs, so nothing can short."""
+ 
     for a in KEY_PINS:
         _pins[a].function = "output"
         _pins[a].state = 1
@@ -66,7 +48,7 @@ def read_pair():
 
 
 def is_released(needed=5):
-    """True only after `needed` empty scans in a row (ignores contact bounce)."""
+   
     for _ in range(needed):
         if read_pair() is not None:
             return False
@@ -116,7 +98,7 @@ def setup():
 
 
 
-leds = []
+leds = [] """True only after `needed` empty scans in a row (ignores contact bounce)."""
 
 
 def show_binary(n):
